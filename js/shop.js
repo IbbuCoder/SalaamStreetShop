@@ -150,7 +150,7 @@
       var p = all.filter(function (x) { return x.id === id && x.kind === "product"; })[0];
       if (!p) {
         document.title = "Product not found | SalaamStreet Shop";
-        $("product").innerHTML = '<div class="prose"><h1>We can\'t find that product</h1><p>It may have been taken down, or the link is mistyped.</p><p><a class="btn" href="/">See all products</a></p></div>';
+        $("product").innerHTML = '<div class="prose"><h1>We can\'t find that product</h1><p>It may be saved for later, or the link is mistyped. Our <a href="/help/#ramadan">Ramadan items</a> are off the shop for now.</p><p><a class="btn" href="/">See all products</a></p></div>';
         return;
       }
       document.title = p.name + " | SalaamStreet Shop";

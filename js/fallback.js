@@ -4,28 +4,6 @@
    Nothing here can be bought. */
 window.SHOP_FALLBACK = [
   {
-    "id": "ramadan-planner",
-    "kind": "product",
-    "name": "Ramadan planner",
-    "price_cents": 2000,
-    "status": "soon",
-    "summary": "One page a day for your prayers, Qur'an, fast and dua.",
-    "about": "A printed book that keeps your Ramadan in one place. Tick off each prayer, note what you read, and write down the dua you want to make that day.",
-    "includes": [
-      "30 daily pages",
-      "Checklist for the five prayers and Taraweeh",
-      "Space for Qur'an notes and your fast",
-      "Room to write a dua every day"
-    ],
-    "sizes": [],
-    "images": [
-      "/img/ramadan-planner.webp"
-    ],
-    "alt": "Sketch of a dark green planner with the SalaamStreet star, next to a daily page with a prayer checklist",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
     "id": "tote-bag",
     "kind": "product",
     "name": "Tote bag",
@@ -46,21 +24,22 @@ window.SHOP_FALLBACK = [
     "buy_url": null
   },
   {
-    "id": "sticker-sheet",
+    "id": "quran-journal",
     "kind": "product",
-    "name": "Sticker sheet",
-    "price_cents": 600,
+    "name": "Qur'an journal",
+    "price_cents": 1800,
     "status": "soon",
-    "summary": "Eight stickers for planners, laptops and gifts.",
-    "about": "A sheet of Ramadan and Eid stickers to brighten up your planner, laptop or Eid envelopes.",
+    "summary": "A place to write down what you learn.",
+    "about": "A hardcover-style journal for reading any time of the year. Note the surah and ayah, write what you learned, and keep track of what you've memorized.",
     "includes": [
-      "One sheet with eight stickers"
+      "Pages for the surah, the ayah and what you learned",
+      "Memorization tracker"
     ],
     "sizes": [],
     "images": [
-      "/img/sticker-sheet.webp"
+      "/img/quran-journal.webp"
     ],
-    "alt": "Sketch of a sticker sheet with a star, a moon, a lantern, dates and Ramadan phrases",
+    "alt": "Sketch of a dark green Qur'an journal with a gold band, next to a page with lines and a memorization tracker",
     "sketch": true,
     "buy_url": null
   },
@@ -113,36 +92,22 @@ window.SHOP_FALLBACK = [
     "buy_url": null
   },
   {
-    "id": "kids-ramadan-pack",
-    "kind": "idea",
-    "name": "Kids' Ramadan pack",
-    "price_cents": null,
+    "id": "dua-cards",
+    "kind": "product",
+    "name": "Dua cards",
+    "price_cents": 1200,
     "status": "soon",
-    "summary": "",
-    "about": "",
-    "includes": [],
+    "summary": "Everyday duas on cards you can flip through.",
+    "about": "Cards on a ring with duas for everyday moments, like before eating. Each one shows when to say it, the Arabic, how to say it and what it means.",
+    "includes": [
+      "A set of dua cards on a ring",
+      "Arabic, how to say it, and the meaning"
+    ],
     "sizes": [],
     "images": [
-      "/img/kids-ramadan-pack.webp"
+      "/img/dua-cards.webp"
     ],
-    "alt": "Sketch of a good deed chart, a masjid coloring page and a countdown strip",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
-    "id": "paper-lantern-kit",
-    "kind": "idea",
-    "name": "Paper lantern kit",
-    "price_cents": null,
-    "status": "soon",
-    "summary": "",
-    "about": "",
-    "includes": [],
-    "sizes": [],
-    "images": [
-      "/img/paper-lantern-kit.webp"
-    ],
-    "alt": "Sketch of a green and gold paper lantern next to its cut-out sheet",
+    "alt": "Sketch of three dua cards on a ring. The front one says Bismillah, before eating",
     "sketch": true,
     "buy_url": null
   },
@@ -164,23 +129,6 @@ window.SHOP_FALLBACK = [
     "buy_url": null
   },
   {
-    "id": "eid-money-envelopes",
-    "kind": "idea",
-    "name": "Eid money envelopes",
-    "price_cents": null,
-    "status": "soon",
-    "summary": "",
-    "about": "",
-    "includes": [],
-    "sizes": [],
-    "images": [
-      "/img/idea-eid-envelopes.webp"
-    ],
-    "alt": "Sketch of three Eid money envelopes",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
     "id": "arabic-flash-cards",
     "kind": "idea",
     "name": "Arabic flash cards",
@@ -198,9 +146,9 @@ window.SHOP_FALLBACK = [
     "buy_url": null
   },
   {
-    "id": "eid-gift-box",
+    "id": "travel-prayer-kit",
     "kind": "idea",
-    "name": "Eid gift box",
+    "name": "Travel prayer kit",
     "price_cents": null,
     "status": "soon",
     "summary": "",
@@ -208,9 +156,60 @@ window.SHOP_FALLBACK = [
     "includes": [],
     "sizes": [],
     "images": [
-      "/img/idea-gift-box.webp"
+      "/img/idea-travel-prayer-kit.webp"
     ],
-    "alt": "Sketch of an open gift box with dates, a tasbih and a prayer mat",
+    "alt": "Sketch of a zip pouch, a folded mat, a tasbih and a card with a QR code",
+    "sketch": true,
+    "buy_url": null
+  },
+  {
+    "id": "digital-tasbih",
+    "kind": "idea",
+    "name": "Digital tasbih",
+    "price_cents": null,
+    "status": "soon",
+    "summary": "",
+    "about": "",
+    "includes": [],
+    "sizes": [],
+    "images": [
+      "/img/idea-digital-tasbih.webp"
+    ],
+    "alt": "Sketch of a small dark green counter with one big button",
+    "sketch": true,
+    "buy_url": null
+  },
+  {
+    "id": "pin-and-keychain",
+    "kind": "idea",
+    "name": "Pin and keychain",
+    "price_cents": null,
+    "status": "soon",
+    "summary": "",
+    "about": "",
+    "includes": [],
+    "sizes": [],
+    "images": [
+      "/img/idea-pin-and-keychain.webp"
+    ],
+    "alt": "Sketch of a star enamel pin on a card and a star keychain",
+    "sketch": true,
+    "buy_url": null
+  },
+  {
+    "id": "quran-stand",
+    "kind": "idea",
+    "name": "Qur'an stand",
+    "price_cents": null,
+    "status": "soon",
+    "summary": "",
+    "about": "",
+    "includes": [],
+    "sizes": [],
+    "images": [
+      "/img/idea-quran-stand.webp"
+    ],
+    "alt": "Sketch of a wooden folding Qur'an stand",
     "sketch": true,
     "buy_url": null
   }
