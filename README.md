@@ -20,6 +20,8 @@ Use the Admin Panel in the main app: **[salaamstreet.com/#/admin/shop](https://s
 
 Google sign-in needs `https://shop.salaamstreet.com/account/` in Supabase under Authentication, URL Configuration, Redirect URLs.
 
+After changing a file in `css/` or `js/`, raise the `?v=2` number in the HTML files so phones load the new version right away.
+
 ## Run it on your computer
 
 ```

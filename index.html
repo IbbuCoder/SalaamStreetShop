@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://aqyanyrmxjjofhyxodzm.supabase.co; font-src 'self'; connect-src https://aqyanyrmxjjofhyxodzm.supabase.co; base-uri 'none'; form-action 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SalaamStreet Shop | Ramadan and everyday goods</title>
 <meta name="description" content="A Ramadan planner, bags, stickers and clothes from SalaamStreet. In beta.">
 <meta property="og:title" content="SalaamStreet Shop | Ramadan and everyday goods">
@@ -14,37 +14,35 @@
 <link rel="canonical" href="https://shop.salaamstreet.com/">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/shop.css">
+<script src="/js/theme.js?v=2"></script>
+<link rel="stylesheet" href="/css/shop.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <aside id="beta-note" aria-label="Beta"><p>The shop is in beta. Nothing is on sale yet.</p></aside>
 <header id="site-head"></header>
-<main id="main">
-<div class="hero"><div class="wrap">
+<main id="main" class="page">
+<section class="banner" id="banner">
 <div>
-<h1>For Ramadan, and every day after.</h1>
-<p>A planner, bags, stickers and clothes from SalaamStreet.</p>
-<a class="btn" href="#products">See the products</a>
-<p class="hero-note">Ramadan is expected around February 8, 2027, depending on the moon.</p>
+<h1>Get ready for Ramadan</h1>
+<p>Expected around February 8, depending on the moon.</p>
 </div>
-<img src="/img/hero.webp" alt="Sketch of a Ramadan planner, a green tote bag that says Peace be upon you, and a star sticker" width="1200" height="900">
-</div></div>
-<section class="wrap" id="products">
-<h2>Products</h2>
-<div id="grid" aria-busy="true"><p>Loading products…</p></div>
+<img src="/img/hero.webp" alt="Sketch of a Ramadan planner, a green tote bag and a star sticker" width="1200" height="900">
 </section>
-<section class="wrap ideas" id="ideas-section" hidden>
-<h2>Ideas we're sketching</h2>
-<p class="lead">These aren't for sale. They're ideas we may make later.</p>
-<ul id="ideas"></ul>
+<section id="products">
+<div class="head"><h2 id="grid-title" role="status">Products</h2><button class="text-btn" type="button" id="clear" hidden>Clear search</button></div>
+<div class="grid" id="grid" aria-busy="true"><p>Loading products…</p></div>
+</section>
+<section id="ideas-section" hidden>
+<h2>Ideas for later</h2>
+<p>Just sketches. These aren't for sale.</p>
+<ul id="ideas" tabindex="0" aria-label="Ideas for later"></ul>
 </section>
 </main>
 <div class="foot"><footer id="site-foot"></footer></div>
 <noscript><p class="wrap">This shop needs JavaScript turned on to show its products.</p></noscript>
-<script src="/js/config.js"></script>
-<script src="/js/fallback.js"></script>
-<script src="/js/shop.js"></script>
+<script src="/js/config.js?v=2"></script>
+<script src="/js/fallback.js?v=2"></script>
+<script src="/js/shop.js?v=2"></script>
 </body>
 </html>
