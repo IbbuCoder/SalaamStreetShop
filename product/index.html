@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://aqyanyrmxjjofhyxodzm.supabase.co; font-src 'self'; connect-src https://aqyanyrmxjjofhyxodzm.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product | SalaamStreet Shop</title>
-<meta name="description" content="A printable from the SalaamStreet Shop.">
+<meta name="description" content="A product from the SalaamStreet Shop.">
 <meta property="og:title" content="Product | SalaamStreet Shop">
-<meta property="og:description" content="A printable from the SalaamStreet Shop.">
+<meta property="og:description" content="A product from the SalaamStreet Shop.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://shop.salaamstreet.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,13 +19,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<aside id="beta-note" aria-label="Beta"><p>The shop is in beta. Nothing is on sale yet.</p></aside>
 <header id="site-head"></header>
 <main id="main">
-<div class="wrap" id="product"></div>
+<div class="wrap" id="product"><p class="back">Loading…</p></div>
 </main>
 <div class="foot"><footer id="site-foot"></footer></div>
 <noscript><p class="wrap">This shop needs JavaScript turned on to show its products.</p></noscript>
-<script src="/js/products.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/fallback.js"></script>
 <script src="/js/shop.js"></script>
 </body>
 </html>

@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://aqyanyrmxjjofhyxodzm.supabase.co; font-src 'self'; connect-src https://aqyanyrmxjjofhyxodzm.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SalaamStreet Shop | Ramadan printables</title>
-<meta name="description" content="Ramadan printables from SalaamStreet: a daily planner, a kids pack and a paper lantern you can make at home.">
-<meta property="og:title" content="SalaamStreet Shop | Ramadan printables">
-<meta property="og:description" content="Ramadan printables from SalaamStreet: a daily planner, a kids pack and a paper lantern you can make at home.">
+<title>SalaamStreet Shop | Ramadan and everyday goods</title>
+<meta name="description" content="A Ramadan planner, bags, stickers and clothes from SalaamStreet. In beta.">
+<meta property="og:title" content="SalaamStreet Shop | Ramadan and everyday goods">
+<meta property="og:description" content="A Ramadan planner, bags, stickers and clothes from SalaamStreet. In beta.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://shop.salaamstreet.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,31 +19,23 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<aside id="beta-note" aria-label="Beta"><p>The shop is in beta. Nothing is on sale yet.</p></aside>
 <header id="site-head"></header>
 <main id="main">
 <div class="hero"><div class="wrap">
 <div>
-<h1>Ramadan printables you can make at home.</h1>
-<p>A daily planner, a pack for kids and a paper lantern. Coming soon.</p>
+<h1>For Ramadan, and every day after.</h1>
+<p>A planner, bags, stickers and clothes from SalaamStreet.</p>
 <a class="btn" href="#products">See the products</a>
 <p class="hero-note">Ramadan is expected around February 8, 2027, depending on the moon.</p>
 </div>
-<img src="/img/ramadan-bundle.webp" alt="Sketch of the Ramadan planner, a masjid coloring page and a paper lantern" width="1200" height="900">
+<img src="/img/hero.webp" alt="Sketch of a Ramadan planner, a green tote bag that says Peace be upon you, and a star sticker" width="1200" height="900">
 </div></div>
 <section class="wrap" id="products">
-<h2>What we're making</h2>
-<p class="lead" id="open-note" hidden>We're still making these, so nothing is on sale yet. The pictures are concept sketches, and prices may change before we open.</p>
-<div id="grid"></div>
+<h2>Products</h2>
+<div id="grid" aria-busy="true"><p>Loading products…</p></div>
 </section>
-<div class="how"><section class="wrap">
-<h2>How it works</h2>
-<ol>
-<li><strong>Buy it online</strong>You pay on our checkout partner's site, not here.</li>
-<li><strong>Get your file</strong>You get a PDF to download. Nothing is shipped.</li>
-<li><strong>Print it at home</strong>Use regular US Letter paper. Print it again whenever you need to.</li>
-</ol>
-</section></div>
-<section class="wrap">
+<section class="wrap ideas" id="ideas-section" hidden>
 <h2>Ideas we're sketching</h2>
 <p class="lead">These aren't for sale. They're ideas we may make later.</p>
 <ul id="ideas"></ul>
@@ -50,7 +43,8 @@
 </main>
 <div class="foot"><footer id="site-foot"></footer></div>
 <noscript><p class="wrap">This shop needs JavaScript turned on to show its products.</p></noscript>
-<script src="/js/products.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/fallback.js"></script>
 <script src="/js/shop.js"></script>
 </body>
 </html>

@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://aqyanyrmxjjofhyxodzm.supabase.co; font-src 'self'; connect-src https://aqyanyrmxjjofhyxodzm.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help | SalaamStreet Shop</title>
-<meta name="description" content="How downloads, printing and refunds work at the SalaamStreet Shop.">
+<meta name="description" content="Accounts, orders, shipping and contact for the SalaamStreet Shop.">
 <meta property="og:title" content="Help | SalaamStreet Shop">
-<meta property="og:description" content="How downloads, printing and refunds work at the SalaamStreet Shop.">
+<meta property="og:description" content="Accounts, orders, shipping and contact for the SalaamStreet Shop.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://shop.salaamstreet.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,18 +19,19 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<aside id="beta-note" aria-label="Beta"><p>The shop is in beta. Nothing is on sale yet.</p></aside>
 <header id="site-head"></header>
 <main id="main">
 <div class="wrap"><div class="prose">
 <h1>Help</h1>
 <h2>Is the shop open?</h2>
-<p>If a product says "Coming soon", you can't buy it yet. A Buy button shows up once it's ready.</p>
-<h2>How do I get my file?</h2>
-<p>After you pay, our checkout partner shows you a download link and emails it to you. If you don't see the email, check your spam folder.</p>
-<h2>How do I print it?</h2>
-<p>Open the PDF and print it on US Letter paper at 100% size. For the lantern, thicker paper holds its shape better.</p>
-<h2>Do I need a SalaamStreet account?</h2>
-<p>No. The shop has no accounts, and it isn't connected to your account in the app.</p>
+<p>Not yet. It's in beta, so you can look around and save things for later. If a product says "Coming soon", you can't buy it yet.</p>
+<h2>What does "About $20" mean?</h2>
+<p>That's the price we're planning. It could change before the product goes on sale, and it doesn't include shipping.</p>
+<h2>Do I need an account?</h2>
+<p>No. An account only lets you save products. If you have one in the SalaamStreet app, it works here too, but you sign in to each site separately.</p>
+<h2>How do I delete my account?</h2>
+<p>Delete it in the SalaamStreet app, under Account. That also removes everything you saved here.</p>
 <h2>Do I have to buy something to use the app?</h2>
 <p>No. The SalaamStreet app stays free.</p>
 <h2>I found a mistake in a dua or the Arabic</h2>
@@ -40,7 +42,8 @@
 </main>
 <div class="foot"><footer id="site-foot"></footer></div>
 <noscript><p class="wrap">This shop needs JavaScript turned on to show its products.</p></noscript>
-<script src="/js/products.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/fallback.js"></script>
 <script src="/js/shop.js"></script>
 </body>
 </html>

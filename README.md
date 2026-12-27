@@ -1,10 +1,24 @@
 # SalaamStreet Shop
 
-The shop for [SalaamStreet](https://salaamstreet.com), planned for `shop.salaamstreet.com`.
+The shop for [SalaamStreet](https://salaamstreet.com), at [shop.salaamstreet.com](https://shop.salaamstreet.com).
 
-It's a plain HTML, CSS and JavaScript site. There's nothing to install or build.
+Plain HTML, CSS and JavaScript. There's nothing to install or build. Pushing to `main` updates the live site.
 
-**Status:** not open yet. Every product says "Coming soon" because the real files haven't been made.
+**Status:** beta. Nothing is on sale yet.
+
+## Change the products
+
+Use the Admin Panel in the main app: **[salaamstreet.com/#/admin/shop](https://salaamstreet.com/#/admin/shop)**. Sign in with an admin Google account. You can add, edit, move, hide and delete products, upload photos and change the beta note. Changes show here straight away.
+
+"On sale" needs a checkout link. Until a product has one, nobody can buy it.
+
+## How it works
+
+- **Database:** the main app's Supabase project. The tables and their rules are in the main app's repo, `backend/supabase-schema.sql`, section 3.1.3.
+- **Accounts:** the same ones as the app. The shop reads your name and theme, and the products you saved. Nothing else.
+- **`js/fallback.js`:** a copy of the first products, shown only if the database can't be reached.
+
+Google sign-in needs `https://shop.salaamstreet.com/account/` in Supabase under Authentication, URL Configuration, Redirect URLs.
 
 ## Run it on your computer
 
@@ -12,32 +26,16 @@ It's a plain HTML, CSS and JavaScript site. There's nothing to install or build.
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. Opening `index.html` by double-clicking won't work, because the links start from the site's root.
-
-## Change the products
-
-Edit `js/products.js`. It holds every name, price, description and picture.
-
-To put a product on sale, paste its checkout link into `buyUrl`. "Coming soon" turns into a Buy button.
+Then open <http://localhost:8000>. Google sign-in only works on the real site.
 
 ## Before opening
 
-- [ ] Make the real PDFs
+- [ ] Order samples, take real photos and turn off "This is a sketch"
 - [ ] Have someone knowledgeable check the Islamic content
-- [ ] Set up the checkout account and add each `buyUrl`
-- [ ] Add `contactEmail` in `js/products.js`
-- [ ] Read `policies/index.html` and make sure you agree with the refund rules
-- [ ] Swap the sketches for real pictures and set `sketch` to `false`
+- [ ] Set up checkout and add each checkout link
+- [ ] Add `contactEmail` in `js/config.js`
+- [ ] Read `policies/index.html` and make sure you agree with it
+- [ ] Move the hosting. GitHub Pages isn't meant for online stores. Cloudflare Pages works: connect this repo, leave the build command empty and set the output directory to `/`
 - [ ] Do a test purchase
-
-## Put it online (Cloudflare Pages)
-
-1. In Cloudflare, create a Pages project and connect this repo.
-2. Leave the build command empty. Set the output directory to `/`.
-3. Add `shop.salaamstreet.com` as a custom domain and follow the DNS step it shows.
-
-## Later: SalaamStreet accounts
-
-Version 1 has no accounts and doesn't touch the app's database. Signing in and seeing past purchases can come in version 2.
 
 The font is Figtree (SIL Open Font License, see `fonts/figtree-LICENSE.txt`).
