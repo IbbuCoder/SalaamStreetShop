@@ -1,6 +1,6 @@
 /* SalaamStreet Shop: shop.js
    The header, footer, product pages and account page. Products come from the
-   database, where they're managed in the Admin Panel (salaamstreet.com/#/admin/shop). */
+   database, where they're managed at /admin/ (js/admin.js). */
 (function () {
   "use strict";
   var CFG = window.SHOP_CONFIG, AUTH_KEY = "ss-shop:auth", NEXT_KEY = "ss-shop:next";
@@ -71,8 +71,19 @@
   function currentUser() {
     return client().then(function (c) { return c.auth.getSession(); }).then(function (r) { return (r.data && r.data.session && r.data.session.user) || null; });
   }
+  /** Only decides what to show. The database checks again on every request. */
+  function isAdmin() {
+    return client().then(function (c) { return c.rpc("shop_is_admin"); }).then(function (r) { if (r.error) throw r.error; return r.data === true; });
+  }
+  /** "local": only this shop on this device. The app stays signed in. */
+  function signOut() {
+    return client().then(function (c) { return c.auth.signOut({ scope: "local" }); }).catch(function () { /* already ended */ }).then(function () {
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* noop */ }
+      window.SHOP_THEME.fromApp("");
+    });
+  }
   /** Where to go after signing in: only ever a page of this shop. */
-  function safeNext(v) { return /^\/(saved\/|product\/\?p=[a-z0-9-]+)?$/.test(v || "") ? v : ""; }
+  function safeNext(v) { return /^\/(saved\/|admin\/|product\/\?p=[a-z0-9-]+)?$/.test(v || "") ? v : ""; }
 
   /* ── Header, tabs, beta note and footer ───────────────────────── */
   function chrome() {
@@ -270,13 +281,11 @@
       "<h2>Orders</h2><p>Your orders aren\u2019t shown here yet. Check the email from the checkout.</p>" +
       '<p><button class="btn quiet" type="button" id="signout">Sign out of the shop</button></p>';
     $("signout").addEventListener("click", function () {
-      // "local": only this shop on this device. The app stays signed in.
-      client().then(function (c) { return c.auth.signOut({ scope: "local" }); }).catch(function () { /* already ended */ }).then(function () {
-        try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* noop */ }
-        window.SHOP_THEME.fromApp("");
-        location.href = "/account/";
-      });
+      signOut().then(function () { location.href = "/account/"; });
     });
+    isAdmin().then(function (yes) {
+      if (yes) document.querySelector("#account .rows").insertAdjacentHTML("afterbegin", '<li><a href="/admin/">Admin<span>Products, prices and profit</span></a></li>');
+    }).catch(function () { /* everything else still works */ });
     client().then(function (c) {
       c.from("profiles").select("display_name").eq("id", user.id).maybeSingle().then(function (r) {
         if (r.data && r.data.display_name) $("hello").textContent = "Salaam, " + r.data.display_name;
@@ -312,6 +321,7 @@
       : 'Use our <a href="' + esc(CFG.issuesUrl) + '">public question page on GitHub</a>. Anyone can read it, so don\'t post your address, email or anything private there.';
   }
 
+  window.SHOP = { esc: esc, client: client, currentUser: currentUser, hasSession: hasSession, isAdmin: isAdmin, signOut: signOut }; // for js/admin.js
   chrome();
   if ($("grid")) home();
   if ($("product")) product();

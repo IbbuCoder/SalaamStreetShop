@@ -1,6 +1,6 @@
 /* Shown only when the database can't be reached, so the shop is never empty.
-   To change what the shop sells, use the Admin Panel's Shop tab instead:
-   https://salaamstreet.com/#/admin/shop
+   To change what the shop sells, use the Admin page instead:
+   https://shop.salaamstreet.com/admin/
    Nothing here can be bought. */
 window.SHOP_FALLBACK = [
   {

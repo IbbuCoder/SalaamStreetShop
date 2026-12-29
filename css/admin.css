@@ -1,0 +1,94 @@
+/* The Admin page only. Uses the colors in shop.css. */
+.admin{padding-block:clamp(20px,4vw,44px) 48px}
+.admin>h1{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.3rem)}
+.admin>h1+p{margin-block:4px 16px;overflow-wrap:anywhere}
+.admin .muted,.admin .tiny{color:var(--text-2)}
+.admin .tiny{font-size:.8438rem;line-height:1.4}
+.admin .ic{width:19px;height:19px}
+.adm-tabs{display:flex;gap:8px;margin-bottom:14px}
+.adm-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--field);border-radius:10px;color:var(--text);font-weight:700;text-decoration:none}
+.adm-tabs a[aria-current]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+#adm-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:18px}
+.panel{padding:clamp(14px,2.4vw,24px);border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.panel h2{font-size:1.25rem}
+.adm-h3{margin:24px 0 0;font-size:1rem}
+
+/* Smaller buttons than the shop's */
+.admin .btn{gap:7px}
+.admin .btn-sm{min-height:44px;padding:8px 16px;font-size:1rem}
+.admin .btn-outline{background:none;color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.admin .btn-ghost{padding-inline:8px;background:none;color:var(--primary)}
+.icon-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--primary);font:700 1.125rem/1 "Figtree",sans-serif;cursor:pointer}
+.icon-btn:hover:not(:disabled){background:var(--tint)}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.adm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.panel>.adm-actions{margin-top:12px}
+.admin .adm-shop-del{margin-left:auto;color:var(--danger)}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--border);color:var(--text-2);font-size:.8125rem;font-weight:700;line-height:1.4}
+.badge-ok{background:var(--tint);color:var(--tint-text)}
+.lab-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+
+/* Product list */
+.adm-list{margin-top:10px}
+.adm-post{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:12px;border-bottom:1px solid var(--border)}
+.adm-post:last-child{border-bottom:0}
+.adm-shop-img{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--paper)}
+.adm-post-main{flex:1 1 170px;display:grid;gap:4px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.adm-shop-acts{display:flex;align-items:center;gap:2px;margin-left:auto}
+
+/* Forms */
+.admin .input{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--field);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+.admin textarea.input{resize:vertical}
+.adm-shop-form,.adm-banner{display:grid;gap:16px;margin-top:10px}
+.adm-banner{gap:8px}
+.field{display:grid;align-content:start;gap:6px;min-width:0}
+.field label,.adm-shop-photos legend{font-weight:700}
+.lab-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.lab-set-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.row-between .muted{font-size:.9375rem;line-height:1.4}
+.switch{position:relative;flex:none;display:block;width:52px;height:44px;cursor:pointer}
+.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.trk{position:absolute;inset:7px 0;border-radius:15px;background:var(--field)}
+.th{position:absolute;top:11px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked~.trk{background:var(--primary)}
+.switch input:checked~.th{transform:translateX(22px)}
+.switch input:focus-visible~.trk{outline:3px solid var(--primary);outline-offset:3px}
+.adm-shop-photos{display:grid;justify-items:start;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.adm-shop-photos legend{margin-bottom:8px;padding:0}
+#sh-photos{display:flex;flex-wrap:wrap;gap:12px}
+.adm-photo{display:grid;justify-items:center;align-content:start;gap:4px;width:124px}
+.adm-photo img{width:124px;height:124px;border-radius:10px;object-fit:cover;background:var(--paper)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.visually-hidden:focus-visible+.btn{outline:3px solid var(--primary);outline-offset:3px}
+.field-error{color:var(--danger);font-weight:600}
+.field-error:empty{display:none}
+
+/* Printify */
+.adm-table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.adm-table th,.adm-table td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.adm-table thead th{font-size:.8125rem;color:var(--text-2);white-space:nowrap}
+.adm-pf-glance{margin-top:10px}
+.adm-pf-glance th,.adm-pf-glance td{padding-inline:4px;text-align:right;white-space:nowrap}
+.adm-pf-glance th:first-child{padding-left:0;text-align:left;white-space:normal;line-height:1.3}
+.adm-pf-glance th:last-child,.adm-pf-glance td:last-child{padding-right:0}
+.adm-pf-glance tr:last-child>*{border-bottom:0}
+.adm-pf-tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px 4px}
+.adm-pf-tools .input{flex:1 1 150px;width:auto}
+#pf-out:empty{display:none}
+.adm-table-wrap{overflow-x:auto}
+.adm-pf th[scope="row"]{position:sticky;left:0;z-index:1;min-width:132px;background:var(--surface);line-height:1.3}
+.adm-pf th[scope="row"]>*{display:block;width:fit-content}
+.adm-pf th[scope="row"] .badge{margin-top:4px}
+.admin .adm-pf th[scope="row"] .btn{padding-inline:0}
+.admin .adm-pf .input{width:auto}
+.adm-pf td .tiny{display:block;max-width:24ch;margin-top:4px}
+.adm-pf td a{display:inline-flex;align-items:center;min-height:44px}
+.adm-pf-keep{color:var(--primary);font-weight:700;white-space:nowrap}
+.adm-pf-keep.is-low{color:var(--danger)}
+.adm-pf td.adm-pf-keep{padding-top:20px}
+
+#adm-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:7;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:700}
+#adm-toast:empty{display:none}
+@media (max-width:420px){.adm-pf-glance{font-size:.875rem}}

@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build. Pushing to 
 
 ## Change the products
 
-Use the Admin Panel in the main app: **[salaamstreet.com/#/admin/shop](https://salaamstreet.com/#/admin/shop)**. Sign in with an admin Google account. You can add, edit, move, hide and delete products, upload photos and change the beta note. Changes show here straight away.
+Use the Admin page: **[shop.salaamstreet.com/admin](https://shop.salaamstreet.com/admin/)**. Sign in with an admin Google account. You can add, edit, move, hide and delete products, upload photos and change the beta note. The Printify tab has costs, profit, shipping and links. Only admins can read those: the database refuses everyone else. Changes show here straight away.
 
 "On sale" needs a checkout link. Until a product has one, nobody can buy it.
 
