@@ -6,149 +6,211 @@ window.SHOP_FALLBACK = [
   {
     "id": "fajr-mug",
     "kind": "product",
-    "name": "Fajr mug",
-    "price_cents": 1600,
+    "name": "Up before the sun mug",
+    "price_cents": 1800,
+    "shipping_cents": 729,
     "status": "soon",
-    "summary": "For the first cup after Fajr.",
-    "about": "A white ceramic mug with the star and four words: Up before the sun. It's safe for the microwave and dishwasher.",
+    "summary": "One window lit while the street sleeps.",
+    "about": "The whole street is still asleep and one window is lit. For the people who are up for Fajr and need something warm after.\n\n11 oz white ceramic with a glossy finish. Safe for the microwave and the dishwasher, and free of lead and BPA.",
     "includes": [
-      "One 11oz ceramic mug"
+      "One 11 oz ceramic mug"
     ],
     "sizes": [],
     "images": [
-      "/img/pod-mug.webp"
+      "/img/p-mug-1.webp",
+      "/img/p-mug-2.webp",
+      "/img/p-mug-3.webp",
+      "/img/p-mug-4.webp"
     ],
-    "alt": "Sketch of a white mug with a star and the words Up before the sun",
-    "sketch": true,
+    "alt": "Dark green mug with a sleeping street at night and a rooster on a rooftop",
+    "sketch": false,
     "buy_url": null
   },
   {
     "id": "five-prayers-poster",
     "kind": "product",
     "name": "Five prayers poster",
-    "price_cents": 1500,
+    "price_cents": 2200,
+    "shipping_cents": 699,
     "status": "soon",
-    "summary": "Five prayers, five colors of the sky.",
-    "about": "A matte poster with one color for each prayer, from Fajr to Isha. The frame isn't included. Ships within the United States only.",
+    "summary": "Five windows, one for each prayer.",
+    "about": "Five little windows, one for each prayer, from the dark before Fajr to the night at Isha. Each one is its own scene, with the prayer's name underneath.\n\nMatte print on thick museum-grade paper. 8 x 10 inches, so it fits a standard frame. For indoor use. Ships within the United States only.",
     "includes": [
-      "One 8 x 10 inch matte poster"
+      "One 8 x 10 inch matte poster",
+      "Frame not included"
     ],
     "sizes": [],
     "images": [
-      "/img/pod-poster.webp"
+      "/img/p-poster-1.webp",
+      "/img/p-poster-2.webp",
+      "/img/p-poster-3.webp"
     ],
-    "alt": "Sketch of a poster with five color bands named Fajr, Dhuhr, Asr, Maghrib and Isha",
-    "sketch": true,
+    "alt": "Green poster with five arched windows named Fajr, Dhuhr, Asr, Maghrib and Isha",
+    "sketch": false,
     "buy_url": null
   },
   {
     "id": "star-sticker",
     "kind": "product",
-    "name": "Star sticker",
-    "price_cents": 400,
+    "name": "Path to the masjid sticker",
+    "price_cents": 500,
+    "shipping_cents": 459,
     "status": "soon",
-    "summary": "The SalaamStreet star for your laptop or notebook.",
-    "about": "A glossy vinyl sticker for smooth, flat surfaces. It's made for indoor use and isn't waterproof.",
+    "summary": "A gold path to the masjid at night.",
+    "about": "A gold path leading up to the masjid on a clear night. Good on a laptop, a notebook or a journal.\n\nGlossy vinyl on a 3 x 3 inch sheet, cut around the shape so it peels off clean. For indoor use, it isn't waterproof.",
     "includes": [
-      "One 2 x 2 inch sticker"
+      "One vinyl sticker on a 3 x 3 inch sheet"
     ],
     "sizes": [],
     "images": [
-      "/img/pod-sticker.webp"
+      "/img/p-sticker-1.webp",
+      "/img/p-sticker-2.webp"
     ],
-    "alt": "Sketch of a round dark green sticker with the SalaamStreet star",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
-    "id": "tee",
-    "kind": "product",
-    "name": "Salah first tee",
-    "price_cents": 2800,
-    "status": "soon",
-    "summary": "A white tee with a simple reminder.",
-    "about": "A soft white cotton T-shirt with the star and two words: Salah first.",
-    "includes": [
-      "One T-shirt"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/tee.webp"
-    ],
-    "alt": "Sketch of a white T-shirt with a star and the words Salah first",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
-    "id": "salaam-crewneck",
-    "kind": "product",
-    "name": "Salaam, neighbor crewneck",
-    "price_cents": 4200,
-    "status": "soon",
-    "summary": "A friendly hello you can wear.",
-    "about": "A warm dark green sweatshirt with the star and two words: Salaam, neighbor.",
-    "includes": [
-      "One crewneck sweatshirt"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/pod-crewneck.webp"
-    ],
-    "alt": "Sketch of a dark green sweatshirt with a star and the words Salaam, neighbor",
-    "sketch": true,
-    "buy_url": null
-  },
-  {
-    "id": "hoodie",
-    "kind": "product",
-    "name": "Hoodie",
-    "price_cents": 4800,
-    "status": "soon",
-    "summary": "Dark green, with a small star on the chest.",
-    "about": "A warm dark green hoodie with a small star on the chest, a front pocket and matching cords.",
-    "includes": [
-      "One hoodie"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/pod-hoodie.webp"
-    ],
-    "alt": "Sketch of a dark green hoodie with a small mint star on the chest",
-    "sketch": true,
+    "alt": "Arch-shaped sticker of a masjid under a gold crescent moon with a gold path",
+    "sketch": false,
     "buy_url": null
   },
   {
     "id": "tote-bag",
     "kind": "product",
-    "name": "Tote bag",
-    "price_cents": 2400,
+    "name": "Pomegranate tote",
+    "price_cents": 2800,
+    "shipping_cents": 495,
     "status": "soon",
-    "summary": "A canvas bag for the masjid, school or groceries.",
-    "about": "An everyday natural canvas bag with the big SalaamStreet star.",
+    "summary": "Pomegranates on heavy natural canvas.",
+    "about": "A branch of pomegranates, one cut open, with a few seeds getting away. Printed on natural canvas.\n\nHeavy 12 oz cotton that holds its shape with groceries, books or gym clothes inside. 15 x 16 inches with 20 inch handles that fit over your shoulder.",
     "includes": [
-      "One cotton canvas tote bag, 15 x 16 inches"
+      "One 15 x 16 inch cotton canvas tote bag"
     ],
     "sizes": [],
     "images": [
-      "/img/pod-tote.webp"
+      "/img/p-tote-1.webp",
+      "/img/p-tote-2.webp",
+      "/img/p-tote-3.webp"
     ],
-    "alt": "Sketch of a natural canvas tote with a large star logo",
-    "sketch": true,
+    "alt": "Natural canvas tote bag with a branch of green pomegranates",
+    "sketch": false,
+    "buy_url": null
+  },
+  {
+    "id": "hoodie",
+    "kind": "product",
+    "name": "SalaamStreet star hoodie",
+    "price_cents": 5800,
+    "shipping_cents": 879,
+    "status": "soon",
+    "summary": "Forest green with one small mint star.",
+    "about": "A forest green hoodie with one small mint star on the chest. That's it.\n\nWarm, soft, midweight fleece, half cotton and half polyester. Front pocket, lined hood, ribbed cuffs and a tear-away label. Classic unisex fit.\n\nMeasured flat, in inches, and can vary by up to 1.5 inches:\nS: 20 wide, 27.1 long\nM: 22 wide, 28 long\nL: 24 wide, 29.1 long\nXL: 26 wide, 30 long\n2XL: 28 wide, 31 long\n3XL: 30 wide, 32 long\n4XL: 32 wide, 33 long\n5XL: 34 wide, 34 long",
+    "includes": [
+      "One forest green hoodie"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "images": [
+      "/img/p-hoodie-1.webp",
+      "/img/p-hoodie-2.webp",
+      "/img/p-hoodie-3.webp"
+    ],
+    "alt": "Forest green hoodie with a small mint eight-point star on the chest",
+    "sketch": false,
+    "buy_url": null
+  },
+  {
+    "id": "desk-mat",
+    "kind": "product",
+    "name": "Moon desk mat",
+    "price_cents": 3200,
+    "shipping_cents": 739,
+    "status": "soon",
+    "summary": "The moon through a whole month.",
+    "about": "The moon through a whole month, from thin crescent to full and back again, over a quiet town at night.\n\nSoft 3 mm neoprene with a grippy back and hemmed edges. 12 x 18 inches, enough room for a keyboard or a mouse and a notebook.",
+    "includes": [
+      "One 12 x 18 inch desk mat"
+    ],
+    "sizes": [],
+    "images": [
+      "/img/p-mat-1.webp",
+      "/img/p-mat-2.webp",
+      "/img/p-mat-3.webp"
+    ],
+    "alt": "Dark green desk mat with gold moon phases over a town, palms and a river",
+    "sketch": false,
+    "buy_url": null
+  },
+  {
+    "id": "eid-puzzle",
+    "kind": "product",
+    "name": "Eid market puzzle",
+    "price_cents": 2600,
+    "shipping_cents": 659,
+    "status": "soon",
+    "summary": "A busy Eid morning in 110 pieces.",
+    "about": "A busy Eid morning in 110 pieces. Find the sweets, the lanterns, the rugs, the kites and the cat.\n\nGlossy pieces on sturdy chipboard, with a printed picture to follow. A good size for kids and families to finish in one sitting.",
+    "includes": [
+      "One 110-piece puzzle",
+      "A printed picture to follow"
+    ],
+    "sizes": [],
+    "images": [
+      "/img/p-puzzle-1.webp",
+      "/img/p-puzzle-2.webp",
+      "/img/p-puzzle-3.webp"
+    ],
+    "alt": "Puzzle of a green Eid market with stalls, kites and a white masjid",
+    "sketch": false,
+    "buy_url": null
+  },
+  {
+    "id": "arches-blanket",
+    "kind": "product",
+    "name": "Woven arches blanket",
+    "price_cents": 8400,
+    "shipping_cents": 1039,
+    "status": "soon",
+    "summary": "Arches and lanterns, woven like an old rug.",
+    "about": "A cotton throw with a row of arches and hanging lanterns, woven in green, mint and gold like an old rug.\n\nThe pattern is woven into the blanket, not printed on top. 100% cotton with fringed edges, 52 x 37 inches. White areas come out a soft beige because of the natural thread, so colors may look a little different from the photos.",
+    "includes": [
+      "One 52 x 37 inch woven cotton blanket"
+    ],
+    "sizes": [],
+    "images": [
+      "/img/p-blanket-1.webp",
+      "/img/p-blanket-2.webp",
+      "/img/p-blanket-3.webp"
+    ],
+    "alt": "Woven blanket with a row of arches and hanging lanterns in green, mint and gold",
+    "sketch": false,
+    "buy_url": null
+  },
+  {
+    "id": "coloring-book",
+    "kind": "product",
+    "name": "Color the garden coloring book",
+    "price_cents": 2200,
+    "shipping_cents": 619,
+    "status": "soon",
+    "summary": "Skies, gardens, lanterns and patterns.",
+    "about": "Twenty-four pages to color: skies, gardens, lanterns, masjids and star patterns. The first page has a spot for your name.\n\nSoft cover, 8.5 x 11 inches, with a glossy cover and smooth uncoated pages that work well with crayons and colored pencils. Printed in the United States.",
+    "includes": [
+      "One 24-page coloring book",
+      "Pencils and crayons not included"
+    ],
+    "sizes": [],
+    "images": [
+      "/img/p-book-1.webp",
+      "/img/p-book-2.webp",
+      "/img/p-book-3.webp"
+    ],
+    "alt": "Green coloring book cover, half colored in and half left to color, called Color the garden",
+    "sketch": false,
     "buy_url": null
   },
   {

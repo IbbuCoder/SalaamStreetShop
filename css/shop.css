@@ -101,7 +101,7 @@ h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
 .crumbs a{display:inline-flex;align-items:center;min-height:44px}
 .product{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .product figure{margin:0}
-#main-photo img,#main-photo .no-photo{width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--border);border-radius:14px;background:var(--paper)}
+#main-photo img,#main-photo .no-photo{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--border);border-radius:14px;background:var(--paper)}
 .product figcaption{margin-top:8px;font-size:.875rem;color:var(--text-2)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .thumbs button{padding:0;border:2px solid var(--border);border-radius:10px;background:var(--paper);cursor:pointer;overflow:hidden}
@@ -111,7 +111,8 @@ h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
 .price{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-block:8px 4px}
 .price b{font-size:1.75rem;font-weight:800;line-height:1.2}
 .price .pill{margin:0}
-.sizes{margin-top:12px}
+.ship{margin-top:12px}
+.sizes{margin-top:6px}
 .info .btn{width:100%;gap:9px;margin-top:18px}
 .info .btn+.btn{margin-top:10px}
 .info .btn .ic{width:21px;height:21px}

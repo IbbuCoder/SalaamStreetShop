@@ -43,7 +43,7 @@
       return r.json();
     }).finally(function () { clearTimeout(timer); });
   }
-  var FIELDS = "id,kind,name,price_cents,status,summary,about,includes,sizes,images,alt,sketch,buy_url";
+  var FIELDS = "id,kind,name,price_cents,shipping_cents,status,summary,about,includes,sizes,images,alt,sketch,buy_url";
   function products() {
     return read("shop_products?select=" + FIELDS + "&visible=is.true&order=sort,name").catch(function () { return window.SHOP_FALLBACK; });
   }
@@ -166,14 +166,15 @@
         (p.sketch ? "<figcaption>This is a sketch. The real product may look different.</figcaption>" : "") + "</figure>" +
         '<div class="info"><h1>' + esc(p.name) + "</h1>" +
         '<p class="price">' + (price ? "<b>" + price + "</b>" : "") + pill(p) + "</p>" +
-        (p.status === "soon" ? '<p class="small">' + (price ? "Planned price, before shipping. " : "") + "You can\u2019t buy this yet.</p>" : p.status === "sold_out" ? '<p class="small">You can\u2019t buy this right now.</p>' : "") +
+        (p.status === "soon" ? '<p class="small">' + (price ? "Planned price. " : "") + "This isn\u2019t for sale yet.</p>" : p.status === "sold_out" ? '<p class="small">You can\u2019t buy this right now.</p>' : "") +
+        (p.shipping_cents == null ? "" : '<p class="ship"><b>Shipping:</b> ' + money(p.shipping_cents) + " in the US</p>") +
         (p.sizes.length ? '<p class="sizes"><b>Sizes:</b> ' + p.sizes.map(esc).join(", ") + "</p>" : "") +
         (sale ? '<a class="btn" href="' + esc(p.buy_url) + '" rel="noopener">Buy now</a>' : "") +
         '<button class="btn' + (sale ? " quiet" : "") + '" type="button" id="save" aria-pressed="false">Save for later</button><p class="small" id="save-note" role="status"></p>' +
         (sale ? '<p class="small">' + (p.sizes.length ? "Pick your size at checkout. " : "") + "You pay on our checkout partner\u2019s site. This shop never sees your card details.</p>" : "") +
         '<div class="folds">' + fold("About", '<p class="about">' + esc(p.about || p.summary) + "</p>", true) +
         (p.includes.length ? fold(p.status === "soon" ? "What we\u2019re planning to include" : "What you get", "<ul>" + p.includes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>") : "") +
-        fold("Shipping and returns", '<p>We plan to start with US addresses. If something arrives damaged or wrong, tell us within 14 days. <a href="/policies/">Read the details</a></p>') +
+        fold("Shipping and returns", '<p>' + (p.shipping_cents == null ? "" : "Standard shipping for one is " + money(p.shipping_cents) + ". ") + 'It\u2019s made after you order. We plan to start with US addresses. If something arrives damaged or wrong, tell us within 14 days. <a href="/policies/">Read the details</a></p>') +
         "</div></div></div>" +
         (more.length ? '<section class="more"><h2>More from the shop</h2><div class="grid">' + more.map(card).join("") + "</div></section>" : "");
       [].forEach.call(document.querySelectorAll(".thumbs button"), function (b) {
