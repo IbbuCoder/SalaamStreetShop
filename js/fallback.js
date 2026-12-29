@@ -4,66 +4,59 @@
    Nothing here can be bought. */
 window.SHOP_FALLBACK = [
   {
-    "id": "tote-bag",
+    "id": "fajr-mug",
     "kind": "product",
-    "name": "Tote bag",
-    "price_cents": 2200,
+    "name": "Fajr mug",
+    "price_cents": 1600,
     "status": "soon",
-    "summary": "A canvas bag for the masjid, school or groceries.",
-    "about": "An everyday canvas bag. One design has the big SalaamStreet star, and the other says what salaam means.",
+    "summary": "For the first cup after Fajr.",
+    "about": "A white ceramic mug with the star and four words: Up before the sun. It's safe for the microwave and dishwasher.",
     "includes": [
-      "One canvas tote bag",
-      "Two designs to choose from"
+      "One 11oz ceramic mug"
     ],
     "sizes": [],
     "images": [
-      "/img/tote-bag.webp"
+      "/img/pod-mug.webp"
     ],
-    "alt": "Sketch of a natural canvas tote with a large star logo and a dark green tote that says Peace be upon you",
+    "alt": "Sketch of a white mug with a star and the words Up before the sun",
     "sketch": true,
     "buy_url": null
   },
   {
-    "id": "quran-journal",
+    "id": "five-prayers-poster",
     "kind": "product",
-    "name": "Qur'an journal",
-    "price_cents": 1800,
+    "name": "Five prayers poster",
+    "price_cents": 1500,
     "status": "soon",
-    "summary": "A place to write down what you learn.",
-    "about": "A hardcover-style journal for reading any time of the year. Note the surah and ayah, write what you learned, and keep track of what you've memorized.",
+    "summary": "Five prayers, five colors of the sky.",
+    "about": "A matte poster with one color for each prayer, from Fajr to Isha. The frame isn't included. Ships within the United States only.",
     "includes": [
-      "Pages for the surah, the ayah and what you learned",
-      "Memorization tracker"
+      "One 8 x 10 inch matte poster"
     ],
     "sizes": [],
     "images": [
-      "/img/quran-journal.webp"
+      "/img/pod-poster.webp"
     ],
-    "alt": "Sketch of a dark green Qur'an journal with a gold band, next to a page with lines and a memorization tracker",
+    "alt": "Sketch of a poster with five color bands named Fajr, Dhuhr, Asr, Maghrib and Isha",
     "sketch": true,
     "buy_url": null
   },
   {
-    "id": "hoodie",
+    "id": "star-sticker",
     "kind": "product",
-    "name": "Hoodie",
-    "price_cents": 4800,
+    "name": "Star sticker",
+    "price_cents": 400,
     "status": "soon",
-    "summary": "Dark green, with a small star on the chest.",
-    "about": "A warm dark green hoodie with a small star on the chest and mint cords.",
+    "summary": "The SalaamStreet star for your laptop or notebook.",
+    "about": "A glossy vinyl sticker for smooth, flat surfaces. It's made for indoor use and isn't waterproof.",
     "includes": [
-      "One hoodie"
+      "One 2 x 2 inch sticker"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": [],
     "images": [
-      "/img/hoodie.webp"
+      "/img/pod-sticker.webp"
     ],
-    "alt": "Sketch of a dark green hoodie with a small mint star on the chest",
+    "alt": "Sketch of a round dark green sticker with the SalaamStreet star",
     "sketch": true,
     "buy_url": null
   },
@@ -71,10 +64,10 @@ window.SHOP_FALLBACK = [
     "id": "tee",
     "kind": "product",
     "name": "Salah first tee",
-    "price_cents": 2600,
+    "price_cents": 2800,
     "status": "soon",
     "summary": "A white tee with a simple reminder.",
-    "about": "A white T-shirt with the star and two words: Salah first.",
+    "about": "A soft white cotton T-shirt with the star and two words: Salah first.",
     "includes": [
       "One T-shirt"
     ],
@@ -92,22 +85,69 @@ window.SHOP_FALLBACK = [
     "buy_url": null
   },
   {
-    "id": "dua-cards",
+    "id": "salaam-crewneck",
     "kind": "product",
-    "name": "Dua cards",
-    "price_cents": 1200,
+    "name": "Salaam, neighbor crewneck",
+    "price_cents": 4200,
     "status": "soon",
-    "summary": "Everyday duas on cards you can flip through.",
-    "about": "Cards on a ring with duas for everyday moments, like before eating. Each one shows when to say it, the Arabic, how to say it and what it means.",
+    "summary": "A friendly hello you can wear.",
+    "about": "A warm dark green sweatshirt with the star and two words: Salaam, neighbor.",
     "includes": [
-      "A set of dua cards on a ring",
-      "Arabic, how to say it, and the meaning"
+      "One crewneck sweatshirt"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/pod-crewneck.webp"
+    ],
+    "alt": "Sketch of a dark green sweatshirt with a star and the words Salaam, neighbor",
+    "sketch": true,
+    "buy_url": null
+  },
+  {
+    "id": "hoodie",
+    "kind": "product",
+    "name": "Hoodie",
+    "price_cents": 4800,
+    "status": "soon",
+    "summary": "Dark green, with a small star on the chest.",
+    "about": "A warm dark green hoodie with a small star on the chest, a front pocket and matching cords.",
+    "includes": [
+      "One hoodie"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/pod-hoodie.webp"
+    ],
+    "alt": "Sketch of a dark green hoodie with a small mint star on the chest",
+    "sketch": true,
+    "buy_url": null
+  },
+  {
+    "id": "tote-bag",
+    "kind": "product",
+    "name": "Tote bag",
+    "price_cents": 2400,
+    "status": "soon",
+    "summary": "A canvas bag for the masjid, school or groceries.",
+    "about": "An everyday natural canvas bag with the big SalaamStreet star.",
+    "includes": [
+      "One cotton canvas tote bag, 15 x 16 inches"
     ],
     "sizes": [],
     "images": [
-      "/img/dua-cards.webp"
+      "/img/pod-tote.webp"
     ],
-    "alt": "Sketch of three dua cards on a ring. The front one says Bismillah, before eating",
+    "alt": "Sketch of a natural canvas tote with a large star logo",
     "sketch": true,
     "buy_url": null
   },
