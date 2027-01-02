@@ -14,7 +14,7 @@ Use the Admin page: **[shop.salaamstreet.com/admin](https://shop.salaamstreet.co
 
 ## Open or close the shop
 
-Use the "Shop is open" switch at the top of the Admin page. While it's closed, visitors see a "The shop is closed" page and the database won't give them any products. Admins can still see everything. Help, Policies and Account stay up.
+Use the "Shop is open" switch at the top of the Admin page. While it's closed, visitors see a "The shop is closed" page and the database won't give them any products. That covers every page, including Help and Policies. Only the sign-in form stays up, so admins can get in. Admins can still see everything.
 
 ## How it works
 

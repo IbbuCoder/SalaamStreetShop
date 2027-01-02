@@ -121,29 +121,43 @@
   }
 
   /* ── Open or closed (the switch is at /admin/) ────────────────── */
-  /** Runs the page if the shop is open, or if it's closed and this is an admin. */
+  var shut = false; // closed, and we don't know yet that this is an admin
+  function stop(title, text, button) {
+    document.title = title + " | SalaamStreet Shop";
+    $("main").innerHTML = '<div class="page"><div class="prose"><h1>' + title + "</h1><p>" + text + "</p>" + button + "</div></div>";
+    $("main").hidden = false;
+  }
+  function closed() {
+    stop("The shop is closed", "We\u2019re not open right now. Please check back soon.",
+      '<p><a class="btn" href="' + CFG.app + '/">Go to the SalaamStreet app</a></p>' +
+      '<p class="small">' + (hasSession() ? '<button class="text-btn" type="button" id="switch">Use another account</button>' : '<a href="/account/?next=/">Admin sign in</a>') + "</p>");
+    if ($("switch")) $("switch").addEventListener("click", function () { signOut().then(function () { location.href = "/account/?next=/"; }); });
+  }
+  /** Shows the menus and the page. */
+  function show(page) {
+    document.body.classList.remove("closed");
+    $("main").hidden = false;
+    page();
+  }
+  function showInside(page) {
+    shut = false;
+    inside = true;
+    if (!$("admin")) $("beta-note").insertAdjacentHTML("afterend", '<aside class="closed-note" aria-label="Shop closed"><p>The shop is closed. Only admins can see this page. <a href="/admin/">Open it in Admin</a></p></aside>');
+    show(page);
+  }
+  /** Runs any page of the shop. While it's closed, only admins get past this; everyone else can only reach the sign-in form. */
   function enter(page) {
-    var main = $("main");
-    function stop(title, text, button) {
-      document.title = title + " | SalaamStreet Shop";
-      main.innerHTML = '<div class="page"><div class="prose"><h1>' + title + "</h1><p>" + text + "</p>" + button + "</div></div>";
-      main.hidden = false;
-    }
-    function closed() {
-      stop("The shop is closed", "We\u2019re not open right now. Please check back soon.",
-        '<p><a class="btn" href="' + CFG.app + '/">Go to the SalaamStreet app</a></p>' + (hasSession() ? "" : '<p class="small"><a href="/account/?next=/">Admin sign in</a></p>'));
-    }
     read("shop_settings?select=closed").then(function (r) {
-      if (r[0] && r[0].closed === false) { main.hidden = false; page(); return; }
-      if (!hasSession()) return closed();
-      return isAdmin().then(function (yes) {
-        if (!yes) return closed();
-        inside = true;
-        $("beta-note").insertAdjacentHTML("afterend", '<aside class="closed-note" aria-label="Shop closed"><p>The shop is closed. Only admins can see this page. <a href="/admin/">Open it in Admin</a></p></aside>');
-        main.hidden = false;
-        page();
-      });
+      if (r[0] && r[0].closed === false) return show(page);
+      shut = true;
+      if (!hasSession()) {
+        if (!$("account") && !$("admin")) return closed();
+        $("main").hidden = false; // the sign-in form, without the menus
+        return page();
+      }
+      return isAdmin().then(function (yes) { if (yes) showInside(page); else if ($("admin")) $("main").hidden = false; else closed(); });
     }).catch(function () {
+      if ($("admin")) { $("main").hidden = false; return; } // js/admin.js says what went wrong
       stop("We can\u2019t load the shop", "Check your connection and try again.", '<p><a class="btn" href="">Try again</a></p>');
     });
   }
@@ -306,6 +320,10 @@
     var next = "";
     try { next = safeNext(sessionStorage.getItem(NEXT_KEY)); sessionStorage.removeItem(NEXT_KEY); } catch (e) { /* stay here */ }
     if (next) { location.replace(next); return; }
+    if (shut) {
+      isAdmin().then(function (yes) { if (yes) showInside(function () { signedIn(user); }); else closed(); }, closed);
+      return;
+    }
     $("account").innerHTML = '<h1 id="hello">Your account</h1><p class="small">' + esc(user.email || "") + "</p>" +
       '<ul class="rows"><li><a href="/saved/">Saved products</a></li><li><a href="' + CFG.app + '/#/account">Change name, email or password<span>Opens the SalaamStreet app</span></a></li>' +
       '<li><a href="/help/">Help</a></li><li><a href="/policies/">Shipping, returns and privacy</a></li></ul>' +
@@ -353,10 +371,14 @@
   }
 
   window.SHOP = { esc: esc, client: client, currentUser: currentUser, hasSession: hasSession, isAdmin: isAdmin, signOut: signOut }; // for js/admin.js
+  document.body.classList.add("closed"); // no menus until we know it's open
   chrome();
-  if ($("grid")) enter(home);
-  if ($("product")) enter(product);
-  if ($("account")) account();
-  if ($("saved")) enter(saved);
-  if ($("contact")) contact();
+  enter(function () {
+    if ($("grid")) home();
+    if ($("product")) product();
+    if ($("account")) account();
+    if ($("saved")) saved();
+    if ($("contact")) contact();
+    if (location.hash && !$("grid") && !$("admin") && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+  });
 })();

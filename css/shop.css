@@ -204,3 +204,4 @@ h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .closed-note{padding:10px 16px;background:var(--tint);color:var(--text);text-align:center;font-weight:600}
 .closed-note a{color:inherit}
+.closed #beta-note,.closed .search,.closed .places,.closed .tabs,.closed .foot{display:none}
