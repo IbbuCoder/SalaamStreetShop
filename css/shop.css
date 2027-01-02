@@ -202,3 +202,5 @@ h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
 }
 @media (max-width:760px) and (max-height:480px){.tabs{position:static}body{padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.closed-note{padding:10px 16px;background:var(--tint);color:var(--text);text-align:center;font-weight:600}
+.closed-note a{color:inherit}

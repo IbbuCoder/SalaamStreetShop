@@ -44,7 +44,10 @@
     }).finally(function () { clearTimeout(timer); });
   }
   var FIELDS = "id,kind,name,price_cents,shipping_cents,status,summary,about,includes,sizes,images,alt,sketch,buy_url";
+  var inside = false; // true when an admin is looking around while the shop is closed
   function products() {
+    // While it's closed, the database only gives products to a signed-in admin.
+    if (inside) return client().then(function (c) { return c.from("shop_products").select(FIELDS).eq("visible", true).order("sort").order("name"); }).then(function (r) { if (r.error) throw r.error; return r.data; });
     return read("shop_products?select=" + FIELDS + "&visible=is.true&order=sort,name").catch(function () { return window.SHOP_FALLBACK; });
   }
 
@@ -115,6 +118,34 @@
       $("beta-note").hidden = !r[0].beta_on || !r[0].beta_text;
       $("beta-note").firstElementChild.textContent = r[0].beta_text;
     }, function () { /* keep the note that's already in the page */ });
+  }
+
+  /* ── Open or closed (the switch is at /admin/) ────────────────── */
+  /** Runs the page if the shop is open, or if it's closed and this is an admin. */
+  function enter(page) {
+    var main = $("main");
+    function stop(title, text, button) {
+      document.title = title + " | SalaamStreet Shop";
+      main.innerHTML = '<div class="page"><div class="prose"><h1>' + title + "</h1><p>" + text + "</p>" + button + "</div></div>";
+      main.hidden = false;
+    }
+    function closed() {
+      stop("The shop is closed", "We\u2019re not open right now. Please check back soon.",
+        '<p><a class="btn" href="' + CFG.app + '/">Go to the SalaamStreet app</a></p>' + (hasSession() ? "" : '<p class="small"><a href="/account/?next=/">Admin sign in</a></p>'));
+    }
+    read("shop_settings?select=closed").then(function (r) {
+      if (r[0] && r[0].closed === false) { main.hidden = false; page(); return; }
+      if (!hasSession()) return closed();
+      return isAdmin().then(function (yes) {
+        if (!yes) return closed();
+        inside = true;
+        $("beta-note").insertAdjacentHTML("afterend", '<aside class="closed-note" aria-label="Shop closed"><p>The shop is closed. Only admins can see this page. <a href="/admin/">Open it in Admin</a></p></aside>');
+        main.hidden = false;
+        page();
+      });
+    }).catch(function () {
+      stop("We can\u2019t load the shop", "Check your connection and try again.", '<p><a class="btn" href="">Try again</a></p>');
+    });
   }
 
   /* ── Home and search ──────────────────────────────────────────── */
@@ -323,9 +354,9 @@
 
   window.SHOP = { esc: esc, client: client, currentUser: currentUser, hasSession: hasSession, isAdmin: isAdmin, signOut: signOut }; // for js/admin.js
   chrome();
-  if ($("grid")) home();
-  if ($("product")) product();
+  if ($("grid")) enter(home);
+  if ($("product")) enter(product);
   if ($("account")) account();
-  if ($("saved")) saved();
+  if ($("saved")) enter(saved);
   if ($("contact")) contact();
 })();

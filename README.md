@@ -12,6 +12,10 @@ Use the Admin page: **[shop.salaamstreet.com/admin](https://shop.salaamstreet.co
 
 "On sale" needs a checkout link. Until a product has one, nobody can buy it.
 
+## Open or close the shop
+
+Use the "Shop is open" switch at the top of the Admin page. While it's closed, visitors see a "The shop is closed" page and the database won't give them any products. Admins can still see everything. Help, Policies and Account stay up.
+
 ## How it works
 
 - **Database:** the main app's Supabase project. The tables and their rules are in the main app's repo, `backend/supabase-schema.sql`, section 3.1.3.

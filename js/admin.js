@@ -62,6 +62,8 @@
       st.shop = Array.isArray(r[0]) ? r[0] : [];
       var s = r[1] && r[1].beta_text !== undefined ? r[1] : { beta_on: true, beta_text: "" };
       $("adm-panel").innerHTML =
+        card("Open or closed", shopSwitch("adm-open", "Shop is open", "When it\u2019s off, only admins can see the shop.", s.closed === false) +
+          '<p class="muted" id="adm-open-out" role="status"></p>') +
         card("Products", '<p class="muted">Changes show in <a href="/">the shop</a> straight away.</p>' +
           '<div class="adm-actions mt-1"><button class="btn btn-sm" type="button" data-act="shop-new">' + icon("plus") + "<span>Add a product</span></button></div>" +
           shopRows("product", "No products yet.") +
@@ -431,6 +433,18 @@
     db(function (c) { return c.from("shop_settings").update({ beta_text: $("adm-beta-text").value.trim(), beta_on: $("adm-beta-on").checked }).eq("id", true).select("id").single(); }, function (m) { out.textContent = m; })
       .then(function (ok) { if (ok) out.textContent = "Saved."; });
   }
+  /** Saves as soon as it's switched. Goes back if it didn't save. */
+  function saveOpen(box) {
+    var out = $("adm-open-out"), on = box.checked;
+    box.disabled = true;
+    out.textContent = "Saving…";
+    db(function (c) { return c.from("shop_settings").update({ closed: !on }).eq("id", true).select("id").single(); }, function (m) { out.textContent = m; })
+      .then(function (ok) {
+        box.disabled = false;
+        if (ok) out.textContent = on ? "The shop is open to everyone." : "The shop is closed. Only admins can see it.";
+        else box.checked = !on;
+      });
+  }
   function open(email) {
     $("admin").innerHTML = '<h1>Admin</h1><p class="small">' + esc(email) + '</p>' +
       '<nav class="adm-tabs" aria-label="Admin sections">' + TABS.map(function (t) { return '<a href="#' + t[0] + '">' + t[1] + "</a>"; }).join("") + "</nav>" +
@@ -450,7 +464,7 @@
       if (e.target.id === "pf-add") pfAdd();
       if (e.target.id === "adm-shop-beta") saveBeta();
     });
-    panel.addEventListener("change", function (e) { if (e.target.hasAttribute("data-pf")) pfChange(e.target); });
+    panel.addEventListener("change", function (e) { if (e.target.id === "adm-open") saveOpen(e.target); else if (e.target.hasAttribute("data-pf")) pfChange(e.target); });
     window.addEventListener("hashchange", route);
     route();
   }
